@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "VacaySpace Flask API (עברית)",
+    "description": "אוסף API מלא למערכת ניהול חופשות VacaySpace - גרסת Python Flask",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. אימות (Authentication)",
+      "item": [
+        {
+          "name": "1.1 כניסה כמנהל",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@vacayspace.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{flaskUrl}}/api/auth/login",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "התחברות כמנהל מערכת. לאחר הצלחה, טוקן JWT נשמר באופן אוטומטי ב-cookies."
+          }
+        },
+        {
+          "name": "1.2 כניסה כמשתמש רגיל",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@vacayspace.com\",\n  \"password\": \"user123\"\n}"
+            },
+            "url": {
+              "raw": "{{flaskUrl}}/api/auth/login",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "התחברות כמשתמש רגיל (ללא הרשאות מנהל)."
+          }
+        },
+        {
+          "name": "1.3 רישום משתמש חדש",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"firstName\": \"משה\",\n  \"lastName\": \"כהן\"\n}"
+            },
+            "url": {
+              "raw": "{{flaskUrl}}/api/auth/register",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "רישום משתמש חדש למערכת."
+          }
+        },
+        {
+          "name": "1.4 קבלת משתמש נוכחי",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{flaskUrl}}/api/auth/me",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "auth", "me"]
+            },
+            "description": "קבלת מידע על המשתמש המחובר כרגע. דורש אימות."
+          }
+        },
+        {
+          "name": "1.5 יציאה מהמערכת",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{flaskUrl}}/api/auth/logout",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "auth", "logout"]
+            },
+            "description": "יציאה מהמערכת (מחיקת טוקן JWT)."
+          }
+        }
+      ],
+      "description": "כל נקודות הקצה לאימות וניהול משתמשים"
+    },
+    {
+      "name": "2. חופשות - צפייה",
+      "item": [
+        {
+          "name": "2.1 קבלת כל החופשות",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{flaskUrl}}/api/vacations",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "vacations"]
+            },
+            "description": "קבלת רשימת כל החופשות הזמינות. לא דורש אימות. כולל אחוז תוכן בעברית!"
+          }
+        },
+        {
+          "name": "2.2 קבלת כל המדינות",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{flaskUrl}}/api/countries",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "countries"]
+            },
+            "description": "קבלת רשימת כל המדינות הזמינות לחופשות."
+          }
+        }
+      ],
+      "description": "נקודות קצה ציבוריות לצפייה בחופשות"
+    },
+    {
+      "name": "3. חופשות - ניהול (מנהל)",
+      "item": [
+        {
+          "name": "3.1 יצירת חופשה חדשה",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": \"אילת\",\n  \"countryId\": 1,\n  \"description\": \"חופשה מדהימה באילת - ים סוף, שמש ושנורקלינג. אטרקציות: דולפינריום, מצפה תת ימי וטיילות חוף\",\n  \"price\": 1500,\n  \"startDate\": \"2025-08-01\",\n  \"endDate\": \"2025-08-07\"\n}"
+            },
+            "url": {
+              "raw": "{{flaskUrl}}/api/vacations",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "vacations"]
+            },
+            "description": "יצירת חופשה חדשה. ⚠️ רק למנהלים! דורש כניסה כמנהל מערכת."
+          }
+        },
+        {
+          "name": "3.2 עדכון חופשה",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 1300,\n  \"description\": \"מבצע מיוחד - חופשה באילת במחיר מוזל! כולל ארוחת בוקר\"\n}"
+            },
+            "url": {
+              "raw": "{{flaskUrl}}/api/vacations/1",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "vacations", "1"]
+            },
+            "description": "עדכון חופשה קיימת. ⚠️ רק למנהלים! החליפו את ID ב-URL."
+          }
+        },
+        {
+          "name": "3.3 מחיקת חופשה",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{flaskUrl}}/api/vacations/1",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "vacations", "1"]
+            },
+            "description": "מחיקת חופשה. ⚠️ רק למנהלים! החליפו את ID ב-URL."
+          }
+        }
+      ],
+      "description": "פעולות CRUD למנהלי מערכת (דורשות תפקיד admin)"
+    },
+    {
+      "name": "4. לייקים (משתמשים)",
+      "item": [
+        {
+          "name": "4.1 הוספת לייק לחופשה",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{flaskUrl}}/api/vacations/1/like",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "vacations", "1", "like"]
+            },
+            "description": "הוספת חופשה למועדפים (לייק). דורש אימות. החליפו את ID ב-URL."
+          }
+        },
+        {
+          "name": "4.2 הסרת לייק",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{flaskUrl}}/api/vacations/1/unlike",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "vacations", "1", "unlike"]
+            },
+            "description": "הסרת חופשה מהמועדפים (הסרת לייק). דורש אימות. החליפו את ID ב-URL."
+          }
+        }
+      ],
+      "description": "פונקציונליות לייקים למשתמשים מחוברים"
+    },
+    {
+      "name": "5. אימות עברית (Hebrew Validation)",
+      "item": [
+        {
+          "name": "5.1 בדיקת תוכן עברי",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"שלום! זוהי בדיקה של טקסט בעברית. Hello mixed text.\"\n}"
+            },
+            "url": {
+              "raw": "{{flaskUrl}}/api/validate-hebrew",
+              "host": ["{{flaskUrl}}"],
+              "path": ["api", "validate-hebrew"]
+            },
+            "description": "בדיקה אם טקסט מכיל תווים עבריים ומחשוב אחוז התוכן העברי. ✨ תכונה ייחודית של גרסת Flask!"
+          }
+        }
+      ],
+      "description": "נקודת קצה מיוחדת לאימות תוכן בעברית - קיימת רק בגרסת Flask!"
+    },
+    {
+      "name": "6. בדיקות מערכת",
+      "item": [
+        {
+          "name": "6.1 בדיקת תקינות",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{flaskUrl}}/health",
+              "host": ["{{flaskUrl}}"],
+              "path": ["health"]
+            },
+            "description": "בדיקת תקינות השרת Flask."
+          }
+        },
+        {
+          "name": "6.2 מידע על API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{flaskUrl}}/",
+              "host": ["{{flaskUrl}}"],
+              "path": [""]
+            },
+            "description": "קבלת מידע כללי על Flask API."
+          }
+        }
+      ],
+      "description": "נקודות קצה למידע ובדיקת תקינות"
+    }
+  ],
+  "variable": [
+    {
+      "key": "flaskUrl",
+      "value": "http://localhost:5001",
+      "type": "string"
+    },
+    {
+      "key": "nodeUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}

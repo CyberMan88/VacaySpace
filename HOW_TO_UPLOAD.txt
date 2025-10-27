@@ -1,0 +1,25 @@
+═══════════════════════════════════════════════════════════
+  VacaySpace - How to Upload to GitHub
+═══════════════════════════════════════════════════════════
+
+📋 SIMPLE INSTRUCTIONS:
+
+1. Open Shell (bottom of Replit screen)
+
+2. Run this ONE command:
+
+   bash upload-to-github.sh
+
+3. Follow the prompts!
+
+═══════════════════════════════════════════════════════════
+
+That's it! The script will:
+  ✅ Create clean copy without big files
+  ✅ Check repository size
+  ✅ Ask for confirmation before uploading
+  ✅ Push to GitHub
+
+Your repository: https://github.com/CyberMan88/VacaySpace
+
+═══════════════════════════════════════════════════════════

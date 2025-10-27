@@ -1,0 +1,34 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+
+# Python
+.pythonlibs/
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs and temp files
+*.log
+tmp/
+nohup.out
+# ZIP archives (build artifacts, not source code)
+*.zip
+*.tar.gz
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Temp files
+zi*
+
+# Upload directories (exclude all uploaded files)
+server/uploads/
+
+# Cache
+.cache/
+.upm/

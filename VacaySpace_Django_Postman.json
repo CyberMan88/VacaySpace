@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "VacaySpace Django Stats API",
+    "description": "Statistics API for VacaySpace - Admin Only (Port 5002)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5002/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5002",
+          "path": ["api", "health"]
+        },
+        "description": "Check if Django server is running"
+      }
+    },
+    {
+      "name": "Login (Admin Only)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@vacayspace.com\",\n  \"password\": \"admin123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5002/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5002",
+          "path": ["api", "auth", "login"]
+        },
+        "description": "Login as admin to access statistics"
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5002/api/auth/logout",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5002",
+          "path": ["api", "auth", "logout"]
+        },
+        "description": "Logout from the system"
+      }
+    },
+    {
+      "name": "Get Vacation Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5002/api/stats/vacations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5002",
+          "path": ["api", "stats", "vacations"]
+        },
+        "description": "Get vacation statistics: past, ongoing, future"
+      }
+    },
+    {
+      "name": "Get User Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5002/api/stats/users",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5002",
+          "path": ["api", "stats", "users"]
+        },
+        "description": "Get total number of users"
+      }
+    },
+    {
+      "name": "Get Like Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5002/api/stats/likes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5002",
+          "path": ["api", "stats", "likes"]
+        },
+        "description": "Get total number of likes"
+      }
+    },
+    {
+      "name": "Get Likes by Destination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5002/api/stats/likes-by-destination",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5002",
+          "path": ["api", "stats", "likes-by-destination"]
+        },
+        "description": "Get distribution of likes across vacation destinations"
+      }
+    }
+  ]
+}

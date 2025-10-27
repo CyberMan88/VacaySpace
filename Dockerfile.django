@@ -1,0 +1,35 @@
+# Django Stats API Dockerfile - Production Ready
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies for MySQL, netcat, and timezone data
+RUN apt-get update && apt-get install -y \
+    gcc \
+    default-libmysqlclient-dev \
+    pkg-config \
+    netcat-openbsd \
+    tzdata \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set timezone to UTC
+ENV TZ=UTC
+
+# Copy requirements
+COPY django-backend/requirements.txt ./
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY django-backend/ ./
+
+# Copy and set permissions for entrypoint
+COPY django-backend/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# Expose port
+EXPOSE 5002
+
+# Use entrypoint script
+ENTRYPOINT ["/entrypoint.sh"]

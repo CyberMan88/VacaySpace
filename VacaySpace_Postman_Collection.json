@@ -1,0 +1,241 @@
+{
+  "info": {
+    "name": "VacaySpace API",
+    "description": "Полная коллекция API для системы управления отпусками VacaySpace",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Аутентификация",
+      "item": [
+        {
+          "name": "1.1 Вход как Админ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@vacayspace.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Войти как администратор. После успешного входа JWT токен сохранится в cookies автоматически."
+          }
+        },
+        {
+          "name": "1.2 Вход как Пользователь",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@vacayspace.com\",\n  \"password\": \"user123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Войти как обычный пользователь (без прав администратора)."
+          }
+        },
+        {
+          "name": "1.3 Регистрация нового пользователя",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"firstName\": \"Иван\",\n  \"lastName\": \"Петров\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Регистрация нового пользователя в системе."
+          }
+        },
+        {
+          "name": "1.4 Получить текущего пользователя",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            },
+            "description": "Получить информацию о текущем авторизованном пользователе. Требует авторизации."
+          }
+        },
+        {
+          "name": "1.5 Выход из системы",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "logout"]
+            },
+            "description": "Выйти из системы (удалить JWT токен)."
+          }
+        }
+      ],
+      "description": "Все endpoints для аутентификации и управления пользователями"
+    },
+    {
+      "name": "2. Отпуска (Общие)",
+      "item": [
+        {
+          "name": "2.1 Получить все отпуска",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vacations"]
+            },
+            "description": "Получить список всех доступных отпусков. Не требует авторизации."
+          }
+        },
+        {
+          "name": "2.2 Получить все страны",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/countries",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "countries"]
+            },
+            "description": "Получить список всех доступных стран для отпусков."
+          }
+        }
+      ],
+      "description": "Публичные endpoints для просмотра отпусков"
+    },
+    {
+      "name": "3. Отпуска (Админ - CRUD)",
+      "item": [
+        {
+          "name": "3.1 Создать новый отпуск",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": \"Мальдивы\",\n  \"countryId\": 1,\n  \"description\": \"Роскошный отдых на тропических островах с белоснежными пляжами и кристально чистой водой\",\n  \"price\": 3500,\n  \"startDate\": \"2025-08-01\",\n  \"endDate\": \"2025-08-14\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vacations"]
+            },
+            "description": "Создать новый отпуск. ⚠️ Только для администраторов! Требует входа как админ."
+          }
+        },
+        {
+          "name": "3.2 Обновить отпуск",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 3200,\n  \"description\": \"Обновленное описание - Специальное предложение!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vacations", "1"]
+            },
+            "description": "Обновить существующий отпуск. ⚠️ Только для администраторов! Замените ID в URL."
+          }
+        },
+        {
+          "name": "3.3 Удалить отпуск",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vacations", "1"]
+            },
+            "description": "Удалить отпуск. ⚠️ Только для администраторов! Замените ID в URL."
+          }
+        }
+      ],
+      "description": "CRUD операции для администраторов (требуют роль admin)"
+    },
+    {
+      "name": "4. Лайки (Пользователь)",
+      "item": [
+        {
+          "name": "4.1 Поставить лайк отпуску",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations/1/like",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vacations", "1", "like"]
+            },
+            "description": "Добавить отпуск в избранное (поставить лайк). Требует авторизации. Замените ID в URL."
+          }
+        },
+        {
+          "name": "4.2 Убрать лайк",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations/1/unlike",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vacations", "1", "unlike"]
+            },
+            "description": "Удалить отпуск из избранного (убрать лайк). Требует авторизации. Замените ID в URL."
+          }
+        }
+      ],
+      "description": "Функционал лайков для авторизованных пользователей"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # MySQL Database (as required in assignment)
+  mysql:
+    image: mysql:8.0
+    container_name: vacayspace_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: vacayspace_root_pass
+      MYSQL_DATABASE: vacation_system
+      MYSQL_USER: vacayspace_user
+      MYSQL_PASSWORD: vacayspace_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # Node.js Backend + Frontend
+  nodejs:
+    build:
+      context: .
+      dockerfile: Dockerfile.nodejs
+    container_name: vacayspace_nodejs
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - DB_ENGINE=django.db.backends.mysql
+      - DB_NAME=vacation_system
+      - DB_USER=vacayspace_user
+      - DB_PASSWORD=vacayspace_pass
+      - DB_HOST=mysql
+      - DB_PORT=3306
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./server/uploads:/app/server/uploads
+
+  # Flask Backend
+  flask:
+    build:
+      context: .
+      dockerfile: Dockerfile.flask
+    container_name: vacayspace_flask
+    ports:
+      - "5001:5001"
+    environment:
+      - DB_ENGINE=django.db.backends.mysql
+      - DB_NAME=vacation_system
+      - DB_USER=vacayspace_user
+      - DB_PASSWORD=vacayspace_pass
+      - DB_HOST=mysql
+      - DB_PORT=3306
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # Django Stats API
+  django:
+    build:
+      context: .
+      dockerfile: Dockerfile.django
+    container_name: vacayspace_django
+    ports:
+      - "5002:5002"
+    environment:
+      - DB_ENGINE=django.db.backends.mysql
+      - DB_NAME=vacation_system
+      - DB_USER=vacayspace_user
+      - DB_PASSWORD=vacayspace_pass
+      - DB_HOST=mysql
+      - DB_PORT=3306
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
